@@ -22,10 +22,74 @@ import {
   Gift,
   Swords,
   Coins,
+  Crown,
+  Car,
+  Shirt,
+  Map,
 } from 'lucide-react'
 import type { Game } from '@/types'
 
 export const games: Game[] = [
+  {
+    id: 'sheru-bhai',
+    title: 'Sheru Bhai: The Don',
+    tagline: 'The city has a new don.',
+    genre: 'Open-World Action',
+    platforms: ['Android'],
+    status: 'Coming Soon',
+    description:
+      'Sheru Bhai, a lion in a white suit, comes home to the island city of Sonapur to take it back from rival animal gangs. Brawl in the streets, win car chases, take down gang bosses and live it up as the island\'s biggest don.',
+    banner: '/assets/games/sheru-bhai-banner.webp',
+    logo: '/assets/games/sheru-bhai-logo.webp',
+    accent: '#F5B820',
+    featured: true,
+    stores: {
+      googlePlay: '#',
+    },
+    longDescription:
+      'Sheru Bhai: The Don is a 3D open-world action game set on Sonapur, a sunny island of city blocks, fishing villages, beaches and forest. You play Sheru, a lion don with gold chains and attitude, backed by his panther bodyguards. Free the island area by area in story missions packed with street fights, car chases and gang battles, then face the rival bosses: a white tiger, a hyena crew and a whole album of animal gangstars, each with a special move of their own. Between fights, explore the Dockside Fight Club, the speedway, Joyride Park and its roller coaster, the nightclub and Sheru\'s own palace with its rooftop helipad. Every action earns XP, and levelling up unlocks new dresses, guns, cars, dances and finishers. Sheru\'s phone has a camera, a map and the gang album, and 27 easter eggs are hidden around the island with no clues. Built in Unity for Android.',
+    releaseDate: 'Coming soon',
+    developer: 'Titara Studios',
+    price: 'Free to play',
+    features: [
+      {
+        title: 'A Whole Island',
+        description:
+          'Drive and roam Sonapur City, Fisher Village, Coconut Town, Blackwater Forest and the Sonapur Keys, by day and by moonlit night.',
+        icon: Map,
+      },
+      {
+        title: 'Fights, Chases and Gangs',
+        description:
+          'Punch, shoot and pull off finishers in street brawls, car chases and battles with rival animal gangs and their bosses.',
+        icon: Swords,
+      },
+      {
+        title: 'Dress Like a Don',
+        description:
+          'Dozens of costumes, colours, guns, cars, dances and finishers to unlock as Sheru levels up, shown off in the 3D showroom.',
+        icon: Shirt,
+      },
+      {
+        title: 'Places to Rule',
+        description:
+          'The Dockside Fight Club, the speedway, Joyride Park, the nightclub and a palace with a glass lift up to its helipad.',
+        icon: Crown,
+      },
+      {
+        title: 'Hit the Road',
+        description:
+          'Jump into any car on the street, lose the police dog constables on your tail and race at the Sonapur speedway.',
+        icon: Car,
+      },
+    ],
+    screenshots: [
+      '/assets/games/screenshots/sb-1.webp',
+      '/assets/games/screenshots/sb-2.webp',
+      '/assets/games/screenshots/sb-3.webp',
+      '/assets/games/screenshots/sb-4.webp',
+    ],
+  },
   {
     id: 'gloop-blaster',
     title: 'Gloop Blaster',

@@ -557,6 +557,101 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
       },
     ],
   },
+  'sheru-bhai': {
+    game: 'Sheru Bhai: The Don',
+    updated: 'December 17, 2026',
+    effective: 'December 17, 2026',
+    intro:
+      'This Privacy Policy explains how Titara Studios collects, uses and protects your information when you play Sheru Bhai: The Don (the "Game"), available as an Android app on Google Play. By downloading, installing or using the Game you agree to the practices described here. If you do not agree, please do not use the Game.',
+    sections: [
+      {
+        heading: 'Who we are',
+        body: 'Sheru Bhai: The Don is developed and published by Titara Studios, an independent mobile game studio based in India. You can reach us any time at the contact address at the bottom of this page.',
+      },
+      {
+        heading: 'The short version',
+        body: 'The Game has no account system, no sign-up, no chat and no way to message other players. We never ask for your name, email address, phone number, date of birth or precise location, and we do not collect them. Your progress is saved on your device. To keep the Game working and free, we use Google Firebase to count how the Game is played and to receive crash reports, and Google AdMob to show ads. There is one optional purchase, God Mode, which is handled by Google Play.',
+      },
+      {
+        heading: 'Information we collect',
+        body: 'We collect as little as we can, and none of it is linked to your name or contact details.',
+        bullets: [
+          'Game progress and settings: your save slots, level and XP, missions, unlocked dresses, guns and cars, easter eggs found, and settings such as sound, vibration and reminders. These are stored only on your device and are not sent to us.',
+          'Photos you take with the in-game phone camera. These are screenshots of the Game, saved only inside the Game\'s own storage on your device. They are not uploaded and are not added to your phone\'s gallery.',
+          'Gameplay events (Firebase Analytics): the level you reach, the missions you complete or fail and why, when an ad is shown or a rewarded video is watched, when God Mode is unlocked, and when the Game is paused because the device is offline or ads are blocked. With these events Firebase also records an app instance ID, your device model, operating system and app version, your language, an approximate country or region derived from your IP address, and session information such as when the Game was opened and for how long.',
+          'Crash reports (Firebase Crashlytics): when the Game crashes or hits an error, a report with the technical details of the error, the device model and operating system, the app version, free memory and disk space, a crash-reporting installation ID, and a short note of what was happening in the Game (for example, which mission was running).',
+          'Advertising identifiers: the resettable Google Advertising ID, used by Google AdMob to serve and measure ads and, where your device settings allow it, by Firebase Analytics.',
+          'Purchase information: if you buy God Mode, Google Play tells the Game that the purchase succeeded and gives it a purchase receipt. We never see your payment card or bank details.',
+        ],
+      },
+      {
+        heading: 'How we use your information',
+        body: 'We use this information to save your progress on your device, to find and fix crashes, to understand which missions are too hard or too easy so we can improve the Game, to show the ads that keep the Game free, and to unlock and restore God Mode if you buy it. We do not sell your personal information, we do not build advertising profiles ourselves, and we share data only with the service providers listed below.',
+      },
+      {
+        heading: 'Third-party services',
+        body: 'The Game uses the following third-party services, each with its own privacy policy, which we encourage you to read. While the Game is open it also checks every few seconds that your device is online and that the ad servers can be reached. It does this with simple web requests to Google servers, which reveal your IP address to Google, as any web request does. No game data or personal information is sent with these requests.',
+        table: {
+          columns: ['Service', 'Purpose', 'Privacy policy'],
+          rows: [
+            ['Google Firebase Analytics', 'Counting gameplay events to improve the Game', 'firebase.google.com/support/privacy'],
+            ['Google Firebase Crashlytics', 'Crash and error reports', 'firebase.google.com/support/privacy'],
+            ['Google AdMob', 'Serving and measuring interstitial and rewarded ads', 'support.google.com/admob/answer/6128543'],
+            ['Google Play Billing', 'Processing the optional God Mode purchase', 'policies.google.com/privacy'],
+            ['Google Play Services', 'Core platform services (Android)', 'policies.google.com/privacy'],
+            ['Google (gstatic.com, google.com, doubleclick.net, googlesyndication.com)', 'Checking that your device is online and that ads can be reached', 'policies.google.com/privacy'],
+          ],
+        },
+      },
+      {
+        heading: 'Advertising',
+        body: 'The Game is free to play and funded by advertising, served by Google AdMob. AdMob may use your advertising identifier and usage data to show more relevant ads and to measure them.',
+        bullets: [
+          'Full-screen ads appear only at natural breaks, such as after a mission, a level-up or a reward, and at most once every ten minutes. They never interrupt a fight, a chase or a mission in progress.',
+          'Rewarded videos are optional. The Game may offer a short video in exchange for a reward, such as a two-minute boost, losing the police, or unlocking a reward item. A video plays only if you tap to watch it, and the reward is given only once it finishes. You never need to watch one to finish a mission.',
+          'The Game needs an internet connection and cannot be played while ads are blocked. If it cannot reach the internet or the ad servers, it pauses and shows a message until the connection is back.',
+          'Players who buy God Mode see no ads.',
+          'To limit personalised ads or reset your advertising ID on Android: Settings → Google → Ads → Reset advertising ID / Delete advertising ID.',
+        ],
+      },
+      {
+        heading: 'In-app purchase',
+        body: 'God Mode is a one-time, optional purchase made through Google Play. It removes ads and unlocks extra content in the Game for good. Payment is handled entirely by Google Play under Google\'s terms and privacy policy, and we receive only confirmation that the purchase was made. The in-game money, XP and items you earn while playing have no real-world value, cannot be bought with real money and cannot be exchanged for it. The Game contains no real-money gambling.',
+      },
+      {
+        heading: 'Notifications',
+        body: 'With your permission, the Game schedules an evening reminder on your device (7 PM device time) for the next two weeks. These are local notifications created by the Game itself: no server sends them and no data is collected through them. You can turn them off in the Game\'s Settings, or in your device settings (Settings → Apps → Sheru Bhai: The Don → Notifications).',
+      },
+      {
+        heading: "Children's privacy",
+        body: 'Sheru Bhai: The Don contains cartoon violence, including fist fights and guns, and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information to us, contact us and we will delete it.',
+      },
+      {
+        heading: 'Data retention',
+        body: 'Your progress, settings and in-game photos stay on your device until you clear the app\'s storage or uninstall the Game, which deletes them permanently. There is no cloud save. Analytics data is kept by Firebase for no longer than 14 months, and crash reports for up to 90 days. Data held by Google AdMob and Google Play is retained under Google\'s own policies, linked above.',
+      },
+      {
+        heading: 'Your rights and choices',
+        body: 'Depending on where you live, you may have rights to access, correct or delete your information, to object to or restrict its processing, and to withdraw consent. Because the Game has no account and keeps your progress on your device, most of this is directly in your hands: uninstall the Game or clear its storage to erase your progress and photos, turn notifications off in Settings, and reset or delete your advertising ID in your device settings. To ask us to delete analytics or crash data collected from your device, or for anything else, contact us at the address below.',
+      },
+      {
+        heading: 'Data security',
+        body: 'We take reasonable technical and organizational measures to protect the limited information involved. Data sent to Firebase, AdMob and Google Play is encrypted in transit. No method of transmission or storage is completely secure, however, and we cannot guarantee absolute security.',
+      },
+      {
+        heading: 'International data transfers',
+        body: "Your information may be processed on servers outside your country of residence, for example by Google's global infrastructure. Where required, the provider applies appropriate safeguards.",
+      },
+      {
+        heading: 'Changes to this policy',
+        body: 'We may update this Privacy Policy from time to time. When we do, we will revise the "Last updated" date above and, where appropriate, tell you in the Game or on this website. Continuing to use the Game after the changes take effect means you accept the updated policy.',
+      },
+      {
+        heading: 'Contact us',
+        body: `If you have any questions about this Privacy Policy or your data, email us at ${supportEmail}. We are Titara Studios, and you can also reach us through the Support link on this website.`,
+      },
+    ],
+  },
 }
 
 export const getGamePrivacy = (id: string): GameLegalDoc | undefined => gamePrivacy[id]
