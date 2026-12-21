@@ -19,9 +19,12 @@ const statusStyles: Record<ReleaseStatus, { label: string; className: string }> 
   'Early Access': { label: 'Early access', className: 'bg-status-early-access/[.16] text-status-early-access' },
 }
 
-const previewOrder = ['gloop-blaster', 'alien-smash', 'couple-defense', 'train-brain', 'rope-puzzle', 'blockture']
+const previewOrder = ['gloop-blaster', 'train-brain', 'rope-puzzle', 'alien-smash', 'couple-defense', 'blockture']
 const showcasedGame = getGameById('sheru-bhai') ?? featuredGames[0]
 const otherGames = games.filter((game) => game.id !== showcasedGame?.id)
+const countWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+const releasedCount = games.filter((game) => game.status === 'Released').length
+const releasedLabel = countWords[releasedCount] ?? String(releasedCount)
 const orderedGames = [
   ...previewOrder.map((id) => otherGames.find((game) => game.id === id)).filter((game): game is Game => !!game),
   ...otherGames.filter((game) => !previewOrder.includes(game.id) && !game.banner.endsWith('.svg')),
@@ -75,7 +78,7 @@ export default function MoreGames() {
     <section className="site-container pb-16 pt-16 lg:pb-[92px] lg:pt-[100px]" aria-labelledby="games-title">
       <h2 id="games-title" className="home-heading">Every game we make</h2>
       <p className="mt-1.5 text-base text-studio-muted lg:text-lg">
-        Two out now, more on the way. Tap a game for screenshots, trailers and store links.
+        {releasedLabel} out now on Google Play, more on the way. Tap a game for screenshots, trailers and store links.
       </p>
       <div className="mb-8 mt-8 flex flex-wrap gap-2.5 lg:mb-10 lg:mt-11" role="group" aria-label="Filter games by release status">
         {filters.map(({ label, status }) => (

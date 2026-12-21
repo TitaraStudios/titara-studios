@@ -96,7 +96,7 @@ export const games: Game[] = [
     tagline: 'Aim, blast, splat the gloops.',
     genre: 'Arcade Shooter',
     platforms: ['Android'],
-    status: 'Coming Soon',
+    status: 'Released',
     description:
       'An invasion of wobbly jelly monsters is oozing over six candy-coloured worlds. Ride the rails, drag to aim and splat every gloop in your way with goo blasters, jelly gatlings, duck bazookas and more, then take down King Gloop himself.',
     banner: '/assets/games/gloop-blaster-banner.webp',
@@ -104,11 +104,11 @@ export const games: Game[] = [
     accent: '#8BE83A',
     featured: true,
     stores: {
-      googlePlay: '#',
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.titarastudios.gloopblaster',
     },
     longDescription:
       'Gloop Blaster is a one-thumb arcade shooter full of squishy jelly monsters. Each level carries you along a track through a bright, toy-like world: hold to fire, drag to swing your aim, and splat the gloops before they reach you. Spitters lob goo, splitters burst into smaller gloops, ghost gloops fade in and out, and every tenth level King Gloop himself rolls in with a boss health bar to match. Smash crates and pop coin balloons on the way, chain kills for combos, and spend your coins upgrading eight ridiculous guns, from the trusty Goo Blaster and the Splat Shotgun to the Duck Bazooka, the Bananarang and the Melon Mortar. A hundred levels across Candy Sky, Lava Dunes, Neon Night, Mint Lagoon, Jelly Jungle and Bubblegum Sunset, with no purchases and no sign-up. Built in Unity for the phone in your pocket.',
-    releaseDate: 'Coming 2026',
+    releaseDate: 'Out now on Google Play',
     developer: 'Titara Studios',
     price: 'Free to play',
     features: [
@@ -416,7 +416,7 @@ export const games: Game[] = [
     tagline: 'Swipe. Merge. Clear the board.',
     genre: 'Puzzle',
     platforms: ['Android'],
-    status: 'Coming Soon',
+    status: 'Released',
     description:
       'A bright, satisfying swipe-puzzle where every swipe slides every monster at once. Merge matching monsters until one of each colour is left, plan around the blockers, and beat each board within its move limit.',
     banner: '/assets/games/monster-cubes-banner.svg',
@@ -424,11 +424,11 @@ export const games: Game[] = [
     accent: '#6C5CE7',
     featured: true,
     stores: {
-      googlePlay: '#',
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.titarastudios.monstercubes',
     },
     longDescription:
       'Monster Cubes is a one-finger puzzle game with a twist: you never move a single monster — every swipe slides the whole board. Monsters of the same colour that bump into each other merge, and you win when only one of each colour is left. Plan your swipes around stone blockers, keep an eye on your move limit, and chain merges together to hear cheers like "Super!" and "Amazing!". Stuck on a tricky board? Watch a short video to clear it and keep going. Hundreds of levels take you from easy warm-ups to real brain-teasers.',
-    releaseDate: 'Coming 2026',
+    releaseDate: 'Out now on Google Play',
     developer: 'Titara Studios',
     price: 'Free to play',
     features: [
