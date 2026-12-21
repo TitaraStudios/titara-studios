@@ -48,7 +48,7 @@ export const games: Game[] = [
     },
     longDescription:
       'Sheru Bhai: The Don is a 3D open-world action game set on Sonapur, a sunny island of city blocks, fishing villages, beaches and forest. You play Sheru, a lion don with gold chains and attitude, backed by his panther bodyguards. Free the island area by area in story missions packed with street fights, car chases and gang battles, then face the rival bosses: a white tiger, a hyena crew and a whole album of animal gangstars, each with a special move of their own. Between fights, explore the Dockside Fight Club, the speedway, Joyride Park and its roller coaster, the nightclub and Sheru\'s own palace with its rooftop helipad. Every action earns XP, and levelling up unlocks new dresses, guns, cars, dances and finishers. Sheru\'s phone has a camera, a map and the gang album, and 27 easter eggs are hidden around the island with no clues. Built in Unity for Android.',
-    releaseDate: 'Coming soon',
+    releaseDate: 'Launching soon on Google Play',
     developer: 'Titara Studios',
     price: 'Free to play',
     features: [

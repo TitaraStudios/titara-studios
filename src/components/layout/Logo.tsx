@@ -3,46 +3,34 @@ import { Link } from 'react-router-dom'
 import { cn } from '@/lib/cn'
 import { assetUrl } from '@/lib/asset'
 
-interface LogoProps {
-  className?: string
-  /** Height utility for the logo image, e.g. 'h-10'. */
-  size?: string
-}
-
-/**
- * Titara Studios brand logo. Renders the PNG at `public/logo.png`; if that
- * file is missing (or fails to load) it gracefully falls back to a styled
- * text lockup so the header never looks broken.
- */
-export default function Logo({ className, size = 'h-9 sm:h-10' }: LogoProps) {
+export default function Logo({ className, inFooter = false }: { className?: string; inFooter?: boolean }) {
   const [errored, setErrored] = useState(false)
 
   return (
     <Link
       to="/"
-      aria-label="Titara Studios — home"
+      aria-label="Titara Studios home"
       className={cn(
-        'group inline-flex items-center gap-2.5 transition-transform duration-300 hover:scale-[1.03]',
+        'inline-flex min-h-11 w-fit items-center gap-3 rounded-[10px] font-display text-xl font-bold text-white',
         className,
       )}
     >
-      {!errored ? (
+      {errored ? (
+        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-sun text-night">
+          T
+        </span>
+      ) : (
         <img
           src={assetUrl('/logo.png')}
-          alt="Titara Studios"
+          alt="Titara Studios logo"
+          width={40}
+          height={40}
+          loading={inFooter ? 'lazy' : undefined}
           onError={() => setErrored(true)}
-          className={cn('w-auto max-w-[190px] object-contain sm:max-w-[220px]', size)}
+          className={cn('shrink-0 rounded-[10px] bg-white object-contain', inFooter && 'size-12')}
         />
-      ) : (
-        <>
-          <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl bg-brand-gradient shadow-glow">
-            <span className="font-display text-lg font-bold text-white">T</span>
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight text-white">
-            Titara<span className="text-gradient"> Studios</span>
-          </span>
-        </>
       )}
+      Titara Studios
     </Link>
   )
 }

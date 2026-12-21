@@ -18,9 +18,56 @@ function formatDate(iso: string): string {
 interface NewsCardProps {
   post: NewsPost
   featured?: boolean
+  home?: boolean
+  preview?: NewsPreview
 }
 
-export default function NewsCard({ post, featured = false }: NewsCardProps) {
+export interface NewsPreview {
+  title: string
+  excerpt: string
+  category: string
+  imageWidth: number
+  imageHeight: number
+}
+
+export default function NewsCard({ post, featured = false, home = false, preview }: NewsCardProps) {
+  if (home) {
+    const title = preview?.title ?? post.title
+
+    return (
+      <article className="relative grid overflow-hidden rounded-3xl bg-card sm:min-h-[280px] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:min-h-[400px] xl:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="relative aspect-video overflow-hidden sm:aspect-auto">
+          <img
+            src={assetUrl(post.cover)}
+            alt={`Cover art for ${title}`}
+            width={preview?.imageWidth ?? 800}
+            height={preview?.imageHeight ?? 450}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <div className="grid grid-rows-[auto_1fr_auto] gap-5 p-6 xl:grid-rows-[minmax(136px,auto)_1fr_auto] xl:px-8 xl:py-9">
+          <div>
+            <p className="text-sm text-studio-muted">
+              {preview?.category ?? getCategoryLabel(post.category)} · {post.readingTime} min read
+            </p>
+            <h3 className="mt-3 font-display text-2xl font-bold leading-[1.15] text-white xl:text-[28px]">
+              {title}
+            </h3>
+          </div>
+          <p className="self-center text-base leading-normal text-studio-copy xl:self-start">{preview?.excerpt ?? post.excerpt}</p>
+          <Link
+            to={`/news/${post.id}`}
+            aria-label={`Read the post: ${title}`}
+            className="inline-flex min-h-11 w-fit items-center gap-2 rounded-sm font-semibold text-sun hover:underline"
+          >
+            Read the post <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+      </article>
+    )
+  }
+
   return (
     <Card className={`group flex h-full flex-col ${featured ? 'lg:flex-row' : ''}`}>
       <div

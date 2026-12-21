@@ -1,55 +1,36 @@
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
-import Section from '@/components/ui/Section'
-import SectionHeading from '@/components/ui/SectionHeading'
-import { LinkButton } from '@/components/ui/Button'
-import NewsCard from '@/components/news/NewsCard'
-import { staggerContainer, fadeUp, viewportOnce } from '@/lib/animations'
+import { Link } from 'react-router-dom'
+import NewsCard, { type NewsPreview } from '@/components/news/NewsCard'
 import { newsPosts } from '@/data/news'
 
+const previews: Record<string, NewsPreview> = {
+  'a-new-journey-begins': {
+    title: 'A new journey begins',
+    excerpt: 'Titara Studios is officially open — what we make, how we work and what comes next.',
+    category: 'Announcement',
+    imageWidth: 1369,
+    imageHeight: 1149,
+  },
+  'monster-cubes-sneak-peek': {
+    title: 'Sneak peek: Monster Cubes',
+    excerpt: 'A first look at the merge-puzzle game where every swipe feels satisfying.',
+    category: 'Dev log',
+    imageWidth: 800,
+    imageHeight: 800,
+  },
+}
+
 export default function LatestNews() {
-  const latest = newsPosts.slice(0, 3)
-
   return (
-    <Section aria-label="Latest news">
-      <div className="flex flex-col gap-12">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <SectionHeading
-            align="left"
-            eyebrow="Newsroom"
-            title="Latest News"
-            description="Announcements, dev logs and behind-the-scenes from the studio."
-            className="max-w-xl"
-          />
-          <div className="hidden sm:block">
-            <LinkButton to="/news" variant="outline" size="sm">
-              All articles
-              <ArrowRight className="h-4 w-4" />
-            </LinkButton>
-          </div>
-        </div>
-
-        <motion.div
-          variants={staggerContainer(0.12)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {latest.map((post) => (
-            <motion.div key={post.id} variants={fadeUp}>
-              <NewsCard post={post} />
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <div className="sm:hidden">
-          <LinkButton to="/news" variant="outline" size="md" className="w-full">
-            All articles
-            <ArrowRight className="h-5 w-5" />
-          </LinkButton>
-        </div>
+    <section className="site-container pb-12 pt-16 xl:pt-24" aria-labelledby="news-title">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="news-title" className="home-heading">From the studio</h2>
+        <Link to="/news" className="studio-button studio-button-outline studio-button-small">All news</Link>
       </div>
-    </Section>
+      <div className="mt-8 grid gap-4 lg:grid-cols-2 xl:mt-11">
+        {newsPosts.slice(0, 2).map((post) => (
+          <NewsCard key={post.id} post={post} home preview={previews[post.id]} />
+        ))}
+      </div>
+    </section>
   )
 }

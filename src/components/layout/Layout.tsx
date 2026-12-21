@@ -33,7 +33,10 @@ export default function Layout() {
       <ScrollToTop />
       <Navbar />
 
-      <div id="main-content" className="flex-1 pt-16 md:pt-20">
+      <div
+        id="main-content"
+        className={location.pathname === '/' ? 'flex-1' : 'flex-1 pt-16 lg:pt-[82px]'}
+      >
         <Suspense fallback={<RouteFallback />}>
           <AnimatePresence mode="wait">
             <Outlet key={location.pathname} />

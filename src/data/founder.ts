@@ -22,15 +22,15 @@ export const founder: Founder = {
   location: 'India • Remote',
   bio: [
     'Santhosh is the founder of Titara Studios — an independent game studio on a mission to craft polished, joyful mobile games. With a Master of Science in Game Technology, he blends technical depth with a player-first design philosophy.',
-    'Right now he is heads-down on two titles: Monster Cubes, the studio’s debut merge-puzzle game, and Love Score, a playful social game — both due out soon. As an indie developer, Santhosh wears every hat: design, Unity engineering, art direction and that final 10% of polish that makes a game feel great.',
+    'His latest game is Sheru Bhai: The Don, a 3D open-world action game about a lion don taking back his island city from rival animal gangs — finished and launching soon on Google Play. As an indie developer, Santhosh wears every hat: design, Unity engineering, art direction and that final 10% of polish that makes a game feel great.',
   ],
-  currentProject: 'Monster Cubes & Love Score',
+  currentProject: 'Sheru Bhai: The Don',
   email: contactEmail,
   facts: [
     { label: 'Degree', value: 'M.Sc. Game Technology' },
     { label: 'Engine', value: 'Unity' },
     { label: 'Studio', value: 'Indie • Founder-led' },
-    { label: 'Building', value: '2 titles' },
+    { label: 'Latest', value: 'Sheru Bhai: The Don' },
   ],
   socials: [
     { label: 'Email', href: `mailto:${contactEmail}`, icon: Mail },

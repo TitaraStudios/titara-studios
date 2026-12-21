@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '@/data/navigation'
 import { cn } from '@/lib/cn'
-import Container from '@/components/ui/Container'
-import { LinkButton } from '@/components/ui/Button'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import Logo from './Logo'
 
@@ -14,7 +11,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
 
-  // Solidify the bar background once the user scrolls past the hero edge.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
@@ -22,123 +18,116 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close the mobile menu on navigation.
   useEffect(() => {
     setMobileOpen(false)
   }, [location.pathname])
 
-  // Lock body scroll while the mobile menu is open.
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+        document.getElementById('mobile-menu-toggle')?.focus()
+      }
+    }
+
+    window.addEventListener('keydown', closeOnEscape)
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
     }
   }, [mobileOpen])
-
-  const linkClasses = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'relative px-1 py-2 text-sm font-medium transition-colors duration-200',
-      isActive ? 'text-white' : 'text-slate-300 hover:text-white',
-    )
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'border-b border-white/10 bg-ink/80 backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent',
+        'fixed inset-x-0 top-0 z-50 border-b text-white transition-colors duration-200',
+        scrolled || mobileOpen || location.pathname !== '/'
+          ? 'border-white/10 bg-night/[.96] backdrop-blur-xl'
+          : 'border-transparent bg-transparent',
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="site-container relative flex h-16 items-center justify-between gap-2 lg:h-[81px]">
         <Logo />
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-6 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2 xl:left-[52%] xl:gap-10"
+          aria-label="Primary"
+        >
           {navLinks.map((link) => (
-            <NavLink key={link.to} to={link.to} className={linkClasses} end={link.to === '/'}>
-              {({ isActive }) => (
-                <span className="relative">
-                  {link.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 h-0.5 w-full rounded-full bg-brand-gradient"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </span>
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) => cn(
+                'inline-flex min-h-11 min-w-11 items-center justify-center text-[15px] font-medium transition-colors hover:text-white',
+                isActive ? 'text-white underline decoration-sun underline-offset-8' : 'text-studio-copy',
               )}
+            >
+              {link.label}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <div className="hidden lg:block">
-            <LinkButton to="/contact" size="sm">
-              Get in touch
-            </LinkButton>
-          </div>
-
-          {/* Mobile menu trigger */}
+        <div className="flex items-center gap-1 lg:gap-2">
+          <ThemeToggle className="border-transparent bg-transparent" />
+          <Link to="/games" className="studio-button studio-button-sun studio-button-small hidden lg:inline-flex">
+            Play our games
+          </Link>
           <button
+            id="mobile-menu-toggle"
             type="button"
-            onClick={() => setMobileOpen((v) => !v)}
+            onClick={() => setMobileOpen((open) => !open)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white lg:hidden"
+            aria-controls="mobile-menu"
+            className="grid size-11 place-items-center rounded-full border border-white/15 text-white lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
-      </Container>
+      </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.nav
-            key="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-b border-white/10 bg-ink/95 backdrop-blur-xl lg:hidden"
-            aria-label="Mobile"
+      <nav
+        id="mobile-menu"
+        hidden={!mobileOpen}
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-night lg:hidden"
+        aria-label="Mobile"
+      >
+        <div className="site-container flex flex-col gap-1 py-4">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) => cn(
+                'flex min-h-11 items-center rounded-xl px-4 font-medium transition-colors',
+                isActive ? 'bg-card text-white' : 'text-studio-copy hover:bg-chip hover:text-white',
+              )}
+            >
+              {link.label}
+            </NavLink>
+          ))}
+          <Link
+            to="/games"
+            onClick={() => setMobileOpen(false)}
+            className="studio-button studio-button-sun mt-2 self-start"
           >
-            <Container className="flex flex-col gap-1 py-4">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.to}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * i }}
-                >
-                  <NavLink
-                    to={link.to}
-                    end={link.to === '/'}
-                    className={({ isActive }) =>
-                      cn(
-                        'block rounded-xl px-4 py-3 text-base font-medium transition-colors',
-                        isActive
-                          ? 'bg-primary/15 text-white'
-                          : 'text-slate-300 hover:bg-white/5 hover:text-white',
-                      )
-                    }
-                  >
-                    {link.label}
-                  </NavLink>
-                </motion.div>
-              ))}
-              <div className="mt-2 px-1">
-                <LinkButton to="/contact" size="md" className="w-full">
-                  Get in touch
-                </LinkButton>
-              </div>
-            </Container>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            Play our games
+          </Link>
+        </div>
+      </nav>
     </header>
   )
 }

@@ -1,95 +1,60 @@
-import { motion } from 'framer-motion'
-import { ArrowRight, Check } from 'lucide-react'
-import Section from '@/components/ui/Section'
-import Badge from '@/components/ui/Badge'
-import { LinkButton } from '@/components/ui/Button'
-import Reveal from '@/components/ui/Reveal'
-import { fadeUp, staggerContainer, viewportOnce } from '@/lib/animations'
+import { Link } from 'react-router-dom'
+import { assetUrl } from '@/lib/asset'
 
-const highlights = [
-  'Quality over quantity — every detail matters',
-  'Built natively in Unity for buttery performance',
-  'Player-first, fair and respectful design',
-  'Rapid prototyping with relentless polish',
+const studioFacts = [
+  ['Engine', 'Unity'],
+  ['Platforms', 'Android first'],
+  ['Based in', 'India, working remotely'],
+]
+
+const studioScreens = [
+  { name: 'tb-2', className: 'studio-phone-1', alt: 'Colorful trains on a Train Brain puzzle board' },
+  { name: 'rp-1', className: 'studio-phone-2', alt: 'A star-shaped challenge in Rope Puzzle' },
+  { name: 'gb-1', className: 'studio-phone-3', alt: 'Gloop Blaster’s main menu and upgrade buttons' },
+  { name: 'as-3', className: 'studio-phone-4', alt: 'The planet selection screen in Alien Smash' },
 ]
 
 export default function AboutPreview() {
   return (
-    <Section aria-label="About the studio">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Copy */}
-        <div className="flex flex-col gap-6">
-          <Reveal>
-            <Badge tone="secondary">About Titara</Badge>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h2 className="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
-              A studio obsessed with the{' '}
-              <span className="text-gradient">craft of fun</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-lg leading-relaxed text-slate-400">
-              Titara Studios is a small, focused team of developers and artists who believe
-              great games come from caring deeply about the details. We build polished,
-              engaging mobile games — and we sweat every frame.
-            </p>
-          </Reveal>
-
-          <motion.ul
-            variants={staggerContainer(0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="flex flex-col gap-3"
-          >
-            {highlights.map((item) => (
-              <motion.li key={item} variants={fadeUp} className="flex items-center gap-3">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/20 text-primary-200">
-                  <Check className="h-3.5 w-3.5" />
-                </span>
-                <span className="text-slate-300">{item}</span>
-              </motion.li>
+    <section className="overflow-hidden bg-night-2" aria-labelledby="studio-title">
+      <div className="site-container studio-layout relative grid items-start gap-8 py-16 lg:block lg:py-24 xl:py-[118px]">
+        <div className="studio-copy relative z-10">
+          <p className="font-semibold text-cyan">About the studio</p>
+          <h2 id="studio-title" className="home-heading mt-3">
+            One developer.<br />Every part of the game.
+          </h2>
+          <p className="mt-7 max-w-[520px] text-base leading-normal sm:text-lg xl:mt-9">
+            Titara Studios is founded and run by Santhosh, a game developer with an M.Sc. in Game
+            Technology. Design, Unity code, art direction, sound and that last ten percent of polish
+            all happen in one place — so every game ships feeling finished.
+          </p>
+          <dl className="mt-5 max-w-[520px]">
+            {studioFacts.map(([label, value]) => (
+              <div key={label} className="grid grid-cols-[minmax(85px,31%)_1fr] border-b border-white/10 py-3.5">
+                <dt className="text-sm text-studio-muted lg:text-base">{label}</dt>
+                <dd className="text-sm font-medium text-white lg:text-base">{value}</dd>
+              </div>
             ))}
-          </motion.ul>
-
-          <Reveal delay={0.15}>
-            <LinkButton to="/about" variant="outline">
-              Learn more about us
-              <ArrowRight className="h-5 w-5" />
-            </LinkButton>
-          </Reveal>
+          </dl>
+          <Link to="/about" className="studio-button mt-8 bg-cyan text-night hover:bg-secondary-400">
+            Meet the founder
+          </Link>
         </div>
 
-        {/* Visual */}
-        <Reveal delay={0.1} className="relative">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-card p-2 shadow-card">
-            <div className="relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br from-primary/30 via-ink to-secondary/20">
-              {/* Decorative floating shapes */}
-              <motion.div
-                className="absolute left-[18%] top-[20%] h-24 w-24 rounded-2xl bg-primary shadow-glow"
-                animate={{ y: [0, -16, 0], rotate: [0, 6, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              />
-              <motion.div
-                className="absolute right-[20%] top-[40%] h-16 w-16 rounded-xl bg-secondary shadow-glow-cyan"
-                animate={{ y: [0, 18, 0], rotate: [0, -8, 0] }}
-                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-              />
-              <motion.div
-                className="absolute bottom-[22%] left-[34%] h-20 w-20 rounded-2xl bg-accent shadow-glow"
-                animate={{ y: [0, -12, 0], rotate: [0, 10, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-              />
-              <div className="absolute inset-0 grid place-items-center">
-                <p className="font-display text-2xl font-bold text-white/90">
-                  Made with <span className="text-gradient">Unity</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+        <div className="studio-art">
+          {studioScreens.map(({ name, alt, className }) => (
+            <img
+              key={name}
+              src={assetUrl(`/assets/games/screenshots/${name}.webp`)}
+              alt={alt}
+              width={960}
+              height={540}
+              loading="lazy"
+              className={`studio-phone image-frame ${className}`}
+            />
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   )
 }

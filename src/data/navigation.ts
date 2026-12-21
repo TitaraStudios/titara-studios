@@ -1,38 +1,42 @@
 import { Instagram, Linkedin } from 'lucide-react'
 import { DiscordIcon } from '@/components/icons/DiscordIcon'
+import { games } from '@/data/games'
 import type { NavLink, SocialLink } from '@/types'
 
 export const navLinks: NavLink[] = [
-  { label: 'Home', to: '/' },
   { label: 'Games', to: '/games' },
   { label: 'About', to: '/about' },
-  { label: 'Careers', to: '/careers' },
   { label: 'News', to: '/news' },
+  { label: 'Careers', to: '/careers' },
   { label: 'Contact', to: '/contact' },
 ]
 
 export const footerLinks: { heading: string; links: NavLink[] }[] = [
   {
-    heading: 'Studio',
+    heading: 'Games',
     links: [
-      { label: 'About', to: '/about' },
-      { label: 'Careers', to: '/careers' },
-      { label: 'News', to: '/news' },
-      { label: 'Contact', to: '/contact' },
+      ...games
+        .filter((game) => game.status === 'Released' || game.status === 'Coming Soon')
+        .slice(0, 5)
+        .sort((first, second) => Number(first.status === 'Released') - Number(second.status === 'Released'))
+        .map((game) => ({ label: game.title, to: `/games/${game.id}` })),
+      { label: 'All games', to: '/games' },
     ],
   },
   {
-    heading: 'Games',
+    heading: 'Studio',
     links: [
-      { label: 'Monster Cubes', to: '/games' },
-      { label: 'All Games', to: '/games' },
+      { label: 'About', to: '/about' },
+      { label: 'News', to: '/news' },
+      { label: 'Careers', to: '/careers' },
+      { label: 'Contact', to: '/contact' },
     ],
   },
   {
     heading: 'Legal',
     links: [
-      { label: 'Privacy Policy', to: '/privacy' },
-      { label: 'Terms of Service', to: '/terms' },
+      { label: 'Privacy policy', to: '/privacy' },
+      { label: 'Terms of service', to: '/terms' },
       { label: 'Support', to: '/contact' },
     ],
   },
