@@ -3,8 +3,6 @@ import {
   Layers,
   Trophy,
   Wifi,
-  Heart,
-  Users,
   Zap,
   Clock,
   Globe,
@@ -459,95 +457,6 @@ export const games: Game[] = [
       '/assets/games/screenshots/mc-3.svg',
       '/assets/games/screenshots/mc-4.svg',
     ],
-  },
-  {
-    id: 'love-score',
-    title: 'Love Score',
-    tagline: 'Match. Score. Celebrate.',
-    genre: 'Casual Social',
-    platforms: ['Android', 'iOS'],
-    status: 'In Development',
-    description:
-      'A playful, feel-good social game about connection. Answer fun prompts, build your Love Score with friends and partners, and unlock delightful daily challenges. Light-hearted, charming and impossible to put down.',
-    banner: '/assets/games/love-score-banner.svg',
-    logo: '/assets/games/love-score-logo.svg',
-    accent: '#FF6B9D',
-    featured: true,
-    stores: {
-      googlePlay: '#',
-      appStore: '#',
-    },
-    longDescription:
-      'Love Score is a warm, playful social game about the little things that bring people together. Answer bite-sized prompts, compare answers with friends and partners, and watch your Love Score climb. With charming art, daily challenges and shareable results, it is designed to spark smiles and start conversations. Another polished title in development at Titara Studios.',
-    releaseDate: 'Coming 2026',
-    developer: 'Titara Studios',
-    price: 'Free to play',
-    features: [
-      {
-        title: 'Fun Compatibility Prompts',
-        description: 'Answer quick, playful questions and discover your Love Score with anyone.',
-        icon: Heart,
-      },
-      {
-        title: 'Play With Friends',
-        description: 'Invite friends and partners, compare answers and celebrate your matches.',
-        icon: Users,
-      },
-      {
-        title: 'Daily Challenges',
-        description: 'Fresh prompts and streaks every day keep the fun going.',
-        icon: Zap,
-      },
-      {
-        title: 'Shareable Results',
-        description: 'Beautiful, share-ready result cards made to spread the love.',
-        icon: Sparkles,
-      },
-    ],
-    screenshots: [
-      '/assets/games/screenshots/ls-1.svg',
-      '/assets/games/screenshots/ls-2.svg',
-    ],
-  },
-  {
-    id: 'project-nova',
-    title: 'Project Nova',
-    tagline: 'An unannounced cosmic adventure.',
-    genre: 'Action Arcade',
-    platforms: ['Android', 'iOS', 'PC'],
-    status: 'In Development',
-    description:
-      'A fast-paced arcade experience set among the stars. We are still in the lab on this one — wishlist soon and be the first to know when Nova goes live.',
-    banner: '/assets/games/project-nova-banner.svg',
-    logo: '/assets/games/monster-cubes-logo.svg',
-    accent: '#00D2FF',
-    stores: {
-      steam: '#',
-    },
-    longDescription:
-      'Project Nova is an early-stage prototype exploring fast, reflex-driven arcade action set against a neon cosmic backdrop. Details are still under wraps while we find the fun — follow along to be the first to know when we are ready to share more.',
-    releaseDate: 'TBA',
-    developer: 'Titara Studios',
-    price: 'Coming Soon',
-  },
-  {
-    id: 'project-ember',
-    title: 'Project Ember',
-    tagline: 'Something warm is coming.',
-    genre: 'Casual Strategy',
-    platforms: ['Android', 'iOS'],
-    status: 'In Development',
-    description:
-      'A cozy strategy game with a spark of competition. Details are under wraps, but we cannot wait to share more with the Titara community.',
-    banner: '/assets/games/project-ember-banner.svg',
-    logo: '/assets/games/monster-cubes-logo.svg',
-    accent: '#FFD93D',
-    stores: {},
-    longDescription:
-      'Project Ember is a cozy-yet-competitive strategy concept in early development. We are keeping the embers low for now, but there is real warmth to this one. Stay tuned.',
-    releaseDate: 'TBA',
-    developer: 'Titara Studios',
-    price: 'Coming Soon',
   },
 ]
 
