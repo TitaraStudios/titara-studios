@@ -26,6 +26,7 @@ import GlowOrb from '@/components/ui/GlowOrb'
 import { LinkButton } from '@/components/ui/Button'
 import GameGallery from '@/components/games/GameGallery'
 import StoreButtons from '@/components/games/StoreButtons'
+import { GooglePlayIcon } from '@/components/games/StoreIcons'
 import NotFound from './NotFound'
 import { getGameById } from '@/data/games'
 import { getGamePrivacy } from '@/data/gameLegal'
@@ -38,6 +39,11 @@ const PLATFORM_ICON: Record<Platform, typeof Smartphone> = {
   iOS: Apple,
   PC: Monitor,
   Web: Globe,
+}
+
+/** In-page jump. A plain href="#id" would be read by the HashRouter as a route and 404. */
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 const STATUS_TONE: Record<ReleaseStatus, 'success' | 'accent' | 'secondary'> = {
@@ -65,6 +71,8 @@ export default function GameDetail() {
 
   const StatusTone = STATUS_TONE[game.status]
   const hasPrivacy = Boolean(getGamePrivacy(game.id))
+  const googlePlay = game.stores.googlePlay
+  const playUrl = googlePlay && googlePlay !== '#' ? googlePlay : undefined
 
   return (
     <PageTransition>
@@ -137,19 +145,33 @@ export default function GameDetail() {
               {game.tagline}
             </motion.p>
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#buy"
-                className="group inline-flex items-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 font-display font-semibold text-white shadow-glow transition-transform hover:scale-105"
-              >
-                <Play className="h-5 w-5" />
-                {game.status === 'Released' ? 'Get the game' : 'Pre-register'}
-              </a>
-              <a
-                href="#trailer"
+              {playUrl ? (
+                <a
+                  href={playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 font-display font-semibold text-white shadow-glow transition-transform hover:scale-105"
+                >
+                  <GooglePlayIcon className="h-5 w-5" />
+                  Play on Google Play
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('buy')}
+                  className="group inline-flex items-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 font-display font-semibold text-white shadow-glow transition-transform hover:scale-105"
+                >
+                  <GooglePlayIcon className="h-5 w-5" />
+                  Coming soon to Google Play
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => scrollToSection('trailer')}
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 font-display font-semibold text-white backdrop-blur transition-colors hover:border-secondary hover:text-secondary"
               >
                 Watch trailer
-              </a>
+              </button>
             </motion.div>
           </motion.div>
         </Container>
