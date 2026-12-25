@@ -559,8 +559,8 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
   },
   'sheru-bhai': {
     game: 'Sheru Bhai: The Don',
-    updated: 'December 17, 2026',
-    effective: 'December 17, 2026',
+    updated: 'December 25, 2026',
+    effective: 'December 25, 2026',
     intro:
       'This Privacy Policy explains how Titara Studios collects, uses and protects your information when you play Sheru Bhai: The Don (the "Game"), available as an Android app on Google Play. By downloading, installing or using the Game you agree to the practices described here. If you do not agree, please do not use the Game.',
     sections: [
@@ -570,15 +570,16 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
       },
       {
         heading: 'The short version',
-        body: 'The Game has no account system, no sign-up, no chat and no way to message other players. We never ask for your name, email address, phone number, date of birth or precise location, and we do not collect them. Your progress is saved on your device. To keep the Game working and free, we use Google Firebase to count how the Game is played and to receive crash reports, and Google AdMob to show ads. There is one optional purchase, God Mode, which is handled by Google Play.',
+        body: 'The Game has no account of its own, no sign-up, no chat and no way to message other players. We never ask for your name, email address, phone number, date of birth or precise location, and we do not collect them. Your progress is saved on your device. From version 1.0.1 you can also choose to sign in with Google Play Games, so your progress is backed up to your own Google account and follows you to a new phone. This is optional, and you can play as a guest instead. To keep the Game working and free, we use Google Firebase to count how the Game is played and to receive crash reports, and Google AdMob to show ads. There is one optional purchase, God Mode, which is handled by Google Play.',
       },
       {
         heading: 'Information we collect',
         body: 'We collect as little as we can, and none of it is linked to your name or contact details.',
         bullets: [
-          'Game progress and settings: your save slots, level and XP, missions, unlocked dresses, guns and cars, easter eggs found, and settings such as sound, vibration and reminders. These are stored only on your device and are not sent to us.',
+          'Game progress and settings: your save slots, level and XP, missions, unlocked dresses, guns and cars, easter eggs found, and settings such as sound, vibration and reminders. These are stored on your device and are not sent to us. If you turn on cloud save, a copy of your most advanced save is also kept in your Google account (see "Cloud save" below).',
+          'Google Play Games sign-in (optional, version 1.0.1 and later): if you choose to sign in, Google gives the Game your Google Play Games player ID and display name. The Game uses them on your device to show who is signed in and to find your cloud save. We do not receive your email address or password. If you play as a guest, the Game does not use Google Play Games.',
           'Photos you take with the in-game phone camera. These are screenshots of the Game, saved only inside the Game\'s own storage on your device. They are not uploaded and are not added to your phone\'s gallery.',
-          'Gameplay events (Firebase Analytics): the level you reach, the missions you complete or fail and why, when an ad is shown or a rewarded video is watched, when God Mode is unlocked, and when the Game is paused because the device is offline or ads are blocked. With these events Firebase also records an app instance ID, your device model, operating system and app version, your language, an approximate country or region derived from your IP address, and session information such as when the Game was opened and for how long.',
+          'Gameplay events (Firebase Analytics): the level you reach, the missions you complete or fail and why, the event games you finish and the stars you earn, whether an app update went through, when an ad is shown or a rewarded video is watched, when God Mode is unlocked, and when the Game is paused because the device is offline or ads are blocked. With these events Firebase also records an app instance ID, your device model, operating system and app version, your language, an approximate country or region derived from your IP address, and session information such as when the Game was opened and for how long.',
           'Crash reports (Firebase Crashlytics): when the Game crashes or hits an error, a report with the technical details of the error, the device model and operating system, the app version, free memory and disk space, a crash-reporting installation ID, and a short note of what was happening in the Game (for example, which mission was running).',
           'Advertising identifiers: the resettable Google Advertising ID, used by Google AdMob to serve and measure ads and, where your device settings allow it, by Firebase Analytics.',
           'Purchase information: if you buy God Mode, Google Play tells the Game that the purchase succeeded and gives it a purchase receipt. We never see your payment card or bank details.',
@@ -586,7 +587,7 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
       },
       {
         heading: 'How we use your information',
-        body: 'We use this information to save your progress on your device, to find and fix crashes, to understand which missions are too hard or too easy so we can improve the Game, to show the ads that keep the Game free, and to unlock and restore God Mode if you buy it. We do not sell your personal information, we do not build advertising profiles ourselves, and we share data only with the service providers listed below.',
+        body: 'We use this information to save your progress on your device and, if you sign in, in your Google account, to find and fix crashes, to understand which missions are too hard or too easy so we can improve the Game, to show the ads that keep the Game free, and to unlock and restore God Mode if you buy it. We do not sell your personal information, we do not build advertising profiles ourselves, and we share data only with the service providers listed below.',
       },
       {
         heading: 'Third-party services',
@@ -598,6 +599,7 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
             ['Google Firebase Crashlytics', 'Crash and error reports', 'firebase.google.com/support/privacy'],
             ['Google AdMob', 'Serving and measuring interstitial and rewarded ads', 'support.google.com/admob/answer/6128543'],
             ['Google User Messaging Platform', 'Asking for and recording your advertising consent choice', 'policies.google.com/privacy'],
+            ['Google Play Games Services', 'Optional sign-in and cloud save', 'policies.google.com/privacy'],
             ['Google Play Billing', 'Processing the optional God Mode purchase', 'policies.google.com/privacy'],
             ['Google Play Services', 'Core platform services (Android)', 'policies.google.com/privacy'],
             ['Google (gstatic.com, google.com, doubleclick.net, googlesyndication.com)', 'Checking that your device is online and that ads can be reached', 'policies.google.com/privacy'],
@@ -605,11 +607,21 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
         },
       },
       {
+        heading: 'Cloud save (optional)',
+        body: 'Version 1.0.1 and later can back up your progress with Google Play Games. It is off unless you tap "Sign in with Play Games".',
+        bullets: [
+          'What is saved: your most advanced save, including your level and XP, missions, unlocked items and easter eggs found. Photos taken with the in-game camera are not backed up.',
+          'Where it is saved: in the Google Play Games saved-games storage of your own Google account, under Google\'s privacy policy. Titara Studios does not run a server that holds your save, and we do not receive a copy.',
+          'How to stop: open Settings on Sheru\'s phone, go to Cloud save and tap Guest. New progress is then saved only on your device. The copy already in your Google account stays there until you delete it.',
+          'How to delete it: delete the Game\'s data from your Google Play Games settings. Uninstalling the Game does not delete the cloud copy.',
+        ],
+      },
+      {
         heading: 'Advertising',
         body: 'The Game is free to play and funded by advertising, served by Google AdMob. AdMob may use your advertising identifier and usage data to show more relevant ads and to measure them.',
         bullets: [
-          'Full-screen ads appear only at natural breaks, such as after a mission, a level-up or a reward, and at most once every ten minutes. They never interrupt a fight, a chase or a mission in progress.',
-          'Rewarded videos are optional. The Game may offer a short video in exchange for a reward, such as a two-minute boost, losing the police, or unlocking a reward item. A video plays only if you tap to watch it, and the reward is given only once it finishes. You never need to watch one to finish a mission.',
+          'Full-screen ads appear only at natural breaks, such as after you collect a level-up reward, and at most once every five minutes. They never interrupt a fight, a chase or a mission in progress.',
+          'Rewarded videos are optional. The Game may offer a short video in exchange for a reward, such as a two-minute boost, losing the police, unlocking a reward item, or trying an event early. A video plays only if you tap to watch it, and the reward is given only once it finishes. You never need to watch one to finish a mission.',
           'The Game needs an internet connection and cannot be played while ads are blocked. If it cannot reach the internet or the ad servers, it pauses and shows a message until the connection is back.',
           'If you are in the EEA, the UK or Switzerland, the Game asks for your consent when you first open it, before any ads are requested. If you choose "Do not consent", only non-personalised ads are shown. You can change your choice at any time from Privacy settings in the Settings app on Sheru\'s phone.',
           'Players who buy God Mode see no ads.',
@@ -630,15 +642,15 @@ export const gamePrivacy: Record<string, GameLegalDoc> = {
       },
       {
         heading: 'Data retention',
-        body: 'Your progress, settings and in-game photos stay on your device until you clear the app\'s storage or uninstall the Game, which deletes them permanently. There is no cloud save. Analytics data is kept by Firebase for no longer than 14 months, and crash reports for up to 90 days. Data held by Google AdMob and Google Play is retained under Google\'s own policies, linked above.',
+        body: 'Your progress, settings and in-game photos stay on your device until you clear the app\'s storage or uninstall the Game, which deletes them permanently from the device. If you use cloud save, the copy in your Google account is kept until you delete it there. Analytics data is kept by Firebase for no longer than 14 months, and crash reports for up to 90 days. Data held by Google AdMob and Google Play is retained under Google\'s own policies, linked above.',
       },
       {
         heading: 'Your rights and choices',
-        body: 'Depending on where you live, you may have rights to access, correct or delete your information, to object to or restrict its processing, and to withdraw consent. Because the Game has no account and keeps your progress on your device, most of this is directly in your hands: uninstall the Game or clear its storage to erase your progress and photos, turn notifications off in Settings, and reset or delete your advertising ID in your device settings. To ask us to delete analytics or crash data collected from your device, or for anything else, contact us at the address below.',
+        body: 'Depending on where you live, you may have rights to access, correct or delete your information, to object to or restrict its processing, and to withdraw consent. Most of this is directly in your hands: uninstall the Game or clear its storage to erase the progress and photos on your device, delete the Game\'s data in your Google Play Games settings to erase a cloud save, turn notifications off in Settings, and reset or delete your advertising ID in your device settings. To ask us to delete analytics or crash data collected from your device, or for anything else, contact us at the address below.',
       },
       {
         heading: 'Data security',
-        body: 'We take reasonable technical and organizational measures to protect the limited information involved. Data sent to Firebase, AdMob and Google Play is encrypted in transit. No method of transmission or storage is completely secure, however, and we cannot guarantee absolute security.',
+        body: 'We take reasonable technical and organizational measures to protect the limited information involved. Data sent to Firebase, AdMob, Google Play and Google Play Games is encrypted in transit. No method of transmission or storage is completely secure, however, and we cannot guarantee absolute security.',
       },
       {
         heading: 'International data transfers',
